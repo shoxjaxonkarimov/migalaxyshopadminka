@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Ochiq admin + baraban (login yo‘q). Console’da Rules ga joylashtiring.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
